@@ -1,0 +1,13 @@
+{
+  "name": "tether-cli",
+  "version": "1.0.0",
+  "description": "Tether CLI daemon to expose workspace terminals, port forwarding tunnels, and node debuggers",
+  "main": "bin/tether.js",
+  "bin": {
+    "tether": "bin/tether.js"
+  },
+  "dependencies": {
+    "chokidar": "^3.6.0",
+    "ws": "^8.17.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "tether-server",
+  "version": "1.0.0",
+  "description": "Cloud Relay Server for Tether remote debugger and localtunnel connection pairing",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.17.0"
+  }
+}

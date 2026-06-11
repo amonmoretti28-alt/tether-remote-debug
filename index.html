@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tether — Code on your metal. Debug in your pocket.</title>
+  <meta name="description" content="Tether establishes a secure cloud connection to your workstation. Sync repositories, inspect variables, and debug code from anywhere with your phone.">
+  
+  <!-- SEO Open Graph Tags -->
+  <meta property="og:title" content="Tether — Workstation-level debugging on your mobile device">
+  <meta property="og:description" content="Securely tunnel to your local PC, run command scripts, and debug stack traces with Tether CLI and Mobile.">
+  <meta property="og:type" content="website">
+  
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <!-- Background Grid Pattern -->
+  <div class="bg-grid"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <a href="#" class="logo" id="header-logo">
+        <div class="logo-icon"></div>
+        tether
+      </a>
+      
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#simulator">Interactive Demo</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="https://github.com" target="_blank">Documentation</a></li>
+        </ul>
+      </nav>
+      
+      <div class="header-actions">
+        <a href="https://github.com" target="_blank" class="btn btn-secondary" id="github-star-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px; vertical-align: middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>Star
+        </a>
+        <a href="#pricing" class="btn btn-primary" id="header-deploy-btn">Deploy Now</a>
+      </div>
+      
+      <button class="burger-menu" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-tag">
+        <span></span> Tether Cloud CLI v1.2.0 is now live
+      </div>
+      <h1>Code on your metal.<br><span class="gradient-text">Debug in your pocket.</span></h1>
+      <p>
+        Tether connects your workstation to your mobile device over a secure peer-to-peer cloud tunnel. Review files, run scripts, inspect stack traces, and patch bugs from anywhere on Earth.
+      </p>
+      
+      <div class="hero-ctas">
+        <a href="#simulator" class="btn btn-gradient">Try Interactive Demo</a>
+        <a href="#cli" class="btn btn-secondary">Get Started Free</a>
+      </div>
+    </div>
+
+    <!-- Simulator Workspace -->
+    <div class="container" id="simulator">
+      <div class="simulator-container">
+        
+        <!-- Workstation IDE Mockup -->
+        <div class="mockup-workstation">
+          <div class="ide-header">
+            <div class="ide-dots">
+              <span class="ide-dot red"></span>
+              <span class="ide-dot yellow"></span>
+              <span class="ide-dot green"></span>
+            </div>
+            <div class="ide-title">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              workstation: ~/projects/tether-api
+            </div>
+            <div style="width: 42px;"></div>
+          </div>
+          
+          <div class="ide-body">
+            <div class="ide-sidebar">
+              <div class="sidebar-label">Explorer</div>
+              <div class="sidebar-item active">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                index.js
+              </div>
+              <div class="sidebar-item">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                config.json
+              </div>
+              <div class="sidebar-item">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                db.js
+              </div>
+            </div>
+            
+            <div class="ide-main">
+              <div class="ide-tabs">
+                <div class="ide-tab active">index.js</div>
+              </div>
+              
+              <div class="editor-content">
+                <div class="code-line" id="line-1">
+                  <span class="line-num">1</span>
+                  <span class="line-code"><span class="c-key">import</span> { createServer } <span class="c-key">from</span> <span class="c-str">'http'</span>;</span>
+                </div>
+                <div class="code-line" id="line-2">
+                  <span class="line-num">2</span>
+                  <span class="line-code"><span class="c-key">import</span> { connect } <span class="c-key">from</span> <span class="c-str">'./db.js'</span>;</span>
+                </div>
+                <div class="code-line" id="line-3">
+                  <span class="line-num">3</span>
+                  <span class="line-code"></span>
+                </div>
+                <div class="code-line" id="line-4">
+                  <span class="line-num">4</span>
+                  <span class="line-code"><span class="c-key">const</span> port = process.env.PORT || <span class="c-num">3000</span>;</span>
+                </div>
+                <div class="code-line" id="line-5">
+                  <span class="line-num">5</span>
+                  <span class="line-code"></span>
+                </div>
+                <div class="code-line" id="line-6">
+                  <span class="line-num">6</span>
+                  <span class="line-code"><span class="c-key">const</span> server = <span class="c-func">createServer</span>(<span class="c-key">async</span> (req, res) => {</span>
+                </div>
+                <div class="code-line" id="line-7">
+                  <span class="line-num">7</span>
+                  <span class="line-code">  <span class="c-key">const</span> url = <span class="c-key">new</span> <span class="c-func">URL</span>(req.url, <span class="c-str">`http://\${req.headers.host}`</span>);</span>
+                </div>
+                <div class="code-line" id="line-8">
+                  <span class="line-num">8</span>
+                  <span class="line-code">  </span>
+                </div>
+                <div class="code-line" id="line-9">
+                  <span class="line-num">9</span>
+                  <span class="line-code">  <span class="c-key">if</span> (url.pathname === <span class="c-str">'/api/debug'</span>) {</span>
+                </div>
+                <div class="code-line" id="line-10">
+                  <span class="line-num">10</span>
+                  <span class="line-code">    <span class="c-com">// Tether Local Debug Probe points here</span></span>
+                </div>
+                <div class="code-line" id="line-11">
+                  <span class="line-num">11</span>
+                  <span class="line-code">    <span class="c-key">const</span> activeSession = req.headers[<span class="c-str">'tether-id'</span>];</span>
+                </div>
+                <div class="code-line" id="line-12">
+                  <span class="line-num">12</span>
+                  <span class="line-code">    </span>
+                </div>
+                <div class="code-line" id="line-13">
+                  <span class="line-num">13</span>
+                  <span class="line-code">    <span class="c-key">try</span> {</span>
+                </div>
+                <div class="code-line" id="line-14">
+                  <span class="line-num">14</span>
+                  <span class="line-code">      <span class="c-key">let</span> reqCount = <span class="c-num">1242</span>;</span>
+                </div>
+                <div class="code-line" id="line-15">
+                  <span class="line-num">15</span>
+                  <span class="line-code">      <span class="c-key">let</span> latencyMs = <span class="c-num">12</span>;</span>
+                </div>
+                <div class="code-line" id="line-16">
+                  <span class="line-num">16</span>
+                  <span class="line-code">      </span>
+                </div>
+                <div class="code-line" id="line-17">
+                  <span class="line-num">17</span>
+                  <span class="line-code">      <span class="c-com">// Connecting database layer</span></span>
+                </div>
+                <div class="code-line" id="line-18">
+                  <span class="line-num">18</span>
+                  <span class="line-code">      <span class="c-key">const</span> dbConn = <span class="c-func">connect</span>(process.env.DATABASE_URL);</span>
+                </div>
+                <div class="code-line" id="line-19">
+                  <span class="line-num">19</span>
+                  <span class="line-code">      <span class="c-key">const</span> stats = <span class="c-key">await</span> dbConn.<span class="c-func">getStats</span>();</span>
+                </div>
+                <div class="code-line" id="line-20">
+                  <span class="line-num">20</span>
+                  <span class="line-code">      </span>
+                </div>
+                <div class="code-line" id="line-21">
+                  <span class="line-num">21</span>
+                  <span class="line-code">      res.<span class="c-func">writeHead</span>(<span class="c-num">200</span>, { <span class="c-str">'Content-Type'</span>: <span class="c-str">'application/json'</span> });</span>
+                </div>
+                <div class="code-line" id="line-22">
+                  <span class="line-num">22</span>
+                  <span class="line-code">      res.<span class="c-func">end</span>(JSON.<span class="c-func">stringify</span>({ status: <span class="c-str">'healthy'</span>, activeSession, stats }));</span>
+                </div>
+                <div class="code-line" id="line-23">
+                  <span class="line-num">23</span>
+                  <span class="line-code">    } <span class="c-key">catch</span> (err) {</span>
+                </div>
+                <div class="code-line" id="line-24">
+                  <span class="line-num">24</span>
+                  <span class="line-code">      res.<span class="c-func">writeHead</span>(<span class="c-num">500</span>); res.<span class="c-func">end</span>(err.message);</span>
+                </div>
+                <div class="code-line" id="line-25">
+                  <span class="line-num">25</span>
+                  <span class="line-code">    }</span>
+                </div>
+                <div class="code-line" id="line-26">
+                  <span class="line-num">26</span>
+                  <span class="line-code">  }</span>
+                </div>
+                <div class="code-line" id="line-27">
+                  <span class="line-num">27</span>
+                  <span class="line-code">});</span>
+                </div>
+              </div>
+              
+              <!-- Local Workstation Terminal Mockup -->
+              <div class="editor-terminal">
+                <div class="terminal-header">
+                  <span>TERMINAL - tether daemon logs</span>
+                  <span>port 3000</span>
+                </div>
+                <div id="terminal-logs">
+                  <div class="terminal-line"><span class="term-success">$ tether login</span></div>
+                  <div class="terminal-line"><span style="color:var(--text-tertiary)">[12:44:02]</span> logged in securely via local daemon key...</div>
+                  <div class="terminal-line"><span class="term-success">$ tether dev --port 3000</span></div>
+                  <div class="terminal-line"><span style="color:var(--text-tertiary)">[12:44:05]</span> <span class="term-info">tether tunnel active:</span> https://tether.run/y9a8df</div>
+                  <div class="terminal-line">watching directory ~/projects/tether-api for mobile reload hot patches...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Connection Beam visual -->
+        <div class="connection-beam">
+          <div class="beam-pulse"></div>
+        </div>
+        
+        <!-- Phone Simulator Mockup -->
+        <div class="mockup-phone">
+          <div class="phone-island"></div>
+          
+          <div class="phone-screen">
+            <div class="phone-header">
+              <div class="phone-app-title">
+                <div class="status-dot pulsing" id="phone-status-indicator"></div>
+                <span id="phone-status-label" style="font-size: 0.65rem; font-weight:600; letter-spacing:0.02em;">LIVE WORKSTATION</span>
+              </div>
+              <div style="font-size:0.6rem; color:var(--text-tertiary); font-family:var(--font-mono);">tether-cli v1.2</div>
+            </div>
+            
+            <div class="phone-tabs">
+              <div class="phone-tab active" data-tab="console">Console</div>
+              <div class="phone-tab" data-tab="debugger">Debugger</div>
+              <div class="phone-tab" data-tab="tunnel">Tunnel Proxy</div>
+            </div>
+            
+            <div class="phone-content">
+              <!-- Console Panel -->
+              <div id="console-content" class="debug-panel">
+                <div class="console-logs" id="console-logs-list">
+                  <div class="log-item">
+                    <span style="color: var(--text-tertiary)">[12:44:05]</span> <span class="term-success">Connected to remote server daemon!</span>
+                  </div>
+                  <div class="log-item">
+                    <span style="color: var(--text-tertiary)">[12:44:06]</span> <span class="term-info">Source Maps verified. Auto-syncing active.</span>
+                  </div>
+                </div>
+                
+                <div class="panel-card">
+                  <div class="panel-card-title">Console Actions</div>
+                  <div class="action-row">
+                    <button class="btn-small" id="btn-restart-server">Restart Server</button>
+                    <button class="btn-small danger" id="btn-inject-bug">Inject Bug</button>
+                    <button class="btn-small primary" id="btn-quick-fix" style="display:none;">Apply Patch</button>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Debugger Panel -->
+              <div id="debugger-content" class="debug-panel" style="display: none;">
+                <div class="panel-card">
+                  <div class="panel-card-title">Active Frame Stack</div>
+                  <div class="stack-list">
+                    <div class="stack-item active">
+                      <span>index.js</span>
+                      <span class="term-success">index.js:14</span>
+                    </div>
+                    <div class="stack-item">
+                      <span>createServer</span>
+                      <span class="term-info">node:http:95</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="panel-card">
+                  <div class="panel-card-title">Variables Scope</div>
+                  <div class="inspector-vars">
+                    <div class="var-item">
+                      <span class="var-name">reqCount</span>
+                      <span class="var-val" id="var-reqCount">1242</span>
+                    </div>
+                    <div class="var-item">
+                      <span class="var-name">latencyMs</span>
+                      <span class="var-val" id="var-latency">12ms</span>
+                    </div>
+                    <div class="var-item">
+                      <span class="var-name">activeSession</span>
+                      <span class="var-val" id="var-status">"active_session"</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="panel-card">
+                  <div class="panel-card-title">Debugger Controls</div>
+                  <div class="action-row">
+                    <button class="btn-small primary" id="btn-step-over">Step Over</button>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Tunnel Panel -->
+              <div id="tunnel-content" class="debug-panel" style="display: none;">
+                <div class="panel-card" style="text-align: center; padding: 1rem 0.5rem;">
+                  <div class="panel-card-title">P2P Tunnel Link</div>
+                  <div id="tunnel-url-val" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-cyan); font-weight:700; margin: 0.5rem 0;">
+                    https://tether.run/y9a8df
+                  </div>
+                  <div style="font-size:0.65rem; color:var(--text-tertiary);">Securely exposing port 3000 via global proxy relays.</div>
+                </div>
+                
+                <div class="panel-card">
+                  <div class="panel-card-title">Tunnel Settings</div>
+                  <div class="stat-row" style="align-items: center; margin-top: 0.5rem;">
+                    <span>Toggle Tunnel Proxy</span>
+                    <label class="switch-toggle" style="position:relative; display:inline-block; width:36px; height:20px;">
+                      <input type="checkbox" id="tunnel-toggle-switch" checked style="opacity:0; width:0; height:0;">
+                      <span class="slider" style="position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background-color:#333; transition:.2s; border-radius:34px;"></span>
+                    </label>
+                  </div>
+                </div>
+                
+                <div class="panel-card">
+                  <div class="panel-card-title">Tunnel Stats</div>
+                  <div class="stat-row">
+                    <span>Protocol</span>
+                    <span class="stat-val">P2P WG-TLS</span>
+                  </div>
+                  <div class="stat-row">
+                    <span>Active Tunnel Pings</span>
+                    <span class="stat-val">0.32 ms</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <!-- Add mini tunnel toggle input CSS dynamically within style block for ease -->
+      <style>
+        .switch-toggle input:checked + .slider {
+          background-color: var(--accent-cyan);
+        }
+        .slider:before {
+          position: absolute;
+          content: "";
+          height: 14px;
+          width: 14px;
+          left: 3px;
+          bottom: 3px;
+          background-color: white;
+          transition: .2s;
+          border-radius: 50%;
+        }
+        .switch-toggle input:checked + .slider:before {
+          transform: translateX(16px);
+        }
+        .nav-links.show {
+          display: flex;
+          flex-direction: column;
+          position: absolute;
+          top: 4.5rem;
+          left: 0;
+          right: 0;
+          background: var(--bg-secondary);
+          border-bottom: 1px solid var(--border-color);
+          padding: 2rem;
+          gap: 1.5rem;
+          z-index: 90;
+        }
+      </style>
+
+      <!-- Floating CLI Banner -->
+      <div class="cli-banner" id="cli">
+        <div class="cli-info">
+          <h3>Deploy Tether Daemon</h3>
+          <p>Download our lightweight local daemon via npm. It spins up a secure TLS connection instantly without requiring router port-forwarding or public IP setups.</p>
+        </div>
+        <div class="cli-command-box">
+          <span style="color:var(--text-tertiary); font-weight:700; user-select:none;">$</span>
+          <span class="cli-text">npm install -g tether-cli && tether dev</span>
+          <button class="cli-copy-btn" aria-label="Copy Command to Clipboard">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-copy"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle">Core Platform</span>
+        <h2>Optimized for Remote Productivity</h2>
+        <p class="lead-p">Tether bridges the gap between your mobile workflow and your local codebase, giving you full IDE capabilities in the palm of your hand.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <h3>Encrypted P2P Tunneling</h3>
+          <p>Your source code never leaves your workstation. Data streams directly over end-to-end encrypted WireGuard tunnels. Only logs and diagnostic metrics are rendered on your phone.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          </div>
+          <h3>Live Step Debugger</h3>
+          <p>Pause execution on requests, step over statements, inspect local closure states, and watch variables evaluate dynamically using visual interactive controls.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+          </div>
+          <h3>Localhost Tunnel Portals</h3>
+          <p>Generate secure public HTTPS tunnels with one click. Test webhooks, share drafts with stakeholders, or verify API endpoints directly from your phone simulator.</p>
+        </div>
+      </div>
+
+      <!-- Feature Split Row 1 -->
+      <div class="promo-split">
+        <div class="promo-info">
+          <span class="section-subtitle">Real-time Tunneling</span>
+          <h3>Zero Configuration. Ultra-low Latency.</h3>
+          <p>Traditional setups require complex router port forwarding, firewalls, and cloud hosting configurations. Tether handles all of this automatically in the background. It finds the shortest peer-to-peer path between your mobile carrier network and your local router, providing sub-millisecond pings.</p>
+          <a href="#cli" class="btn btn-secondary">Read Network Architecture</a>
+        </div>
+        <div class="promo-visual">
+          <div class="tunnel-graph">
+            <div class="node active" id="node-phone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+              Mobile Client
+            </div>
+            
+            <div class="node active-purple" id="node-tunnel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+              Tether Cloud
+            </div>
+            
+            <div class="node active" id="node-workstation">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              Workstation
+            </div>
+            
+            <div class="tunnel-path">
+              <div class="tunnel-flow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing-section" id="pricing">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle">Billing Tiers</span>
+        <h2>Flexible Plans for Every Developer</h2>
+        <p class="lead-p">Start debugging for free or unlock team features and dedicated tunnel servers.</p>
+      </div>
+
+      <div class="pricing-toggle">
+        <button class="pricing-btn active" data-billing="monthly">Monthly</button>
+        <button class="pricing-btn" data-billing="yearly">Yearly (Save 20%)</button>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Tier 1: Hobby -->
+        <div class="pricing-card">
+          <h3 class="price-title">Hobby</h3>
+          <p class="price-desc">Perfect for side projects and local network testing.</p>
+          <div class="price-value">
+            <span class="price-num">$0</span>
+            <span class="price-period">/ month</span>
+          </div>
+          <ul class="price-features-list">
+            <li class="price-feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              1 Paired Workstation
+            </li>
+            <li class="price-feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Local Wifi Connection
+            </li>
+            <li class="price-feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Standard Log Viewer
+            </li>
+            <li class="price-feature-item" style="color:var(--text-tertiary); text-decoration:line-through;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--text-tertiary);"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              Global Cloud Proxy Tunnel
+            </li>
+          </ul>
+          <a href="#cli" class="btn btn-secondary">Get Started</a>
+        </div>
+
+        <!-- Tier 2: Pro -->
+        <div class="pricing-card popular">
+          <h3 class="price-title">Pro</h3>
+          <p class="price-desc">For professional developers who need access on the road.</p>
+          <div class="price-value">
+            <span class="price-num">$15</span>
+            <span class="price-period">/ month</span>
+          </div>
+          <ul class="price-features-list">
+            <li class="price-feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Unlimited Workstations
+            </li>
+            <li class="price-feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Global P2P Secure Tunnel
+            </li>
+            <li class="price-feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Interactive Variable Inspector
+            </li>
+            <li class="price-feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Hot Code Patching
+            </li>
+          </ul>
+          <a href="#cli" class="btn btn-gradient">Start 14-Day Free Trial</a>
+        </div>
+
+        <!-- Tier 3: Enterprise -->
+        <div class="pricing-card">
+          <h3 class="price-title">Enterprise</h3>
+          <p class="price-desc">For engineering organizations requiring high compliance.</p>
+          <div class="price-value">
+            <span class="price-num">Custom</span>
+          </div>
+          <ul class="price-features-list">
+            <li class="price-feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Dedicated Proxy Relay Servers
+            </li>
+            <li class="price-feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              SAML / SSO Authentication
+            </li>
+            <li class="price-feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Audit Log Exports
+            </li>
+            <li class="price-feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              99.99% Network SLA
+            </li>
+          </ul>
+          <a href="mailto:sales@tether.run" class="btn btn-secondary">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-icon"></div>
+          tether
+        </a>
+        <p>Connecting your desktop sandbox to your pocket. Built by developers, for remote debugging freedom.</p>
+      </div>
+      
+      <div class="footer-links-col">
+        <h4>Product</h4>
+        <ul class="footer-links-list">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#simulator">CLI Clients</a></li>
+          <li><a href="#pricing">Pricing Plans</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Resources</h4>
+        <ul class="footer-links-list">
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">Guides & Tutorials</a></li>
+          <li><a href="#">Security & Encryption</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Company</h4>
+        <ul class="footer-links-list">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Tether Technologies, Inc. All rights reserved.</span>
+      <div class="footer-status">
+        <span class="status-dot pulsing"></span>
+        All Systems Operational
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
